@@ -1,0 +1,11 @@
+@LaundryAPI_HostAddress = http://localhost:5047
+
+GET {{LaundryAPI_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{LaundryAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
