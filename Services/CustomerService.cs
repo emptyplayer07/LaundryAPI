@@ -46,10 +46,11 @@ public class CustomerService : ICustomerService
 
             await using var command = new NpgsqlCommand(
                 """
-                SELECT * FROM public.get_customer(
+                SELECT * FROM poslaundry.get_customer(
                     @p_customer_name,
                     @p_phone,
                     @p_email,
+                    @p_city,
                     @p_limit,
                     @p_offset
                 )
@@ -58,9 +59,9 @@ public class CustomerService : ICustomerService
             );
 
             command.Parameters.Add(
-                "p_customer_name",
-                NpgsqlDbType.Text
-            ).Value = (object?)customerName ?? DBNull.Value;
+                 "p_customer_name",
+                 NpgsqlDbType.Text
+             ).Value = (object?)customerName ?? DBNull.Value;
 
             command.Parameters.Add(
                 "p_phone",
@@ -71,6 +72,11 @@ public class CustomerService : ICustomerService
                 "p_email",
                 NpgsqlDbType.Text
             ).Value = (object?)email ?? DBNull.Value;
+
+            command.Parameters.Add(
+                "p_city",
+                NpgsqlDbType.Text
+            ).Value = DBNull.Value;
 
             command.Parameters.Add(
                 "p_limit",

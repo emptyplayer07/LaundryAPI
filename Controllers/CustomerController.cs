@@ -20,17 +20,11 @@ public class CustomerController : ControllerBase
     }
 
     [HttpGet]
-    public async Task<IActionResult> GetCustomers(
-        [FromQuery] string? customerName,
-        [FromQuery] string? phone,
-        [FromQuery] string? email,
-        [FromQuery] int limit = 50,
-        [FromQuery] int offset = 0)
+    public async Task<IActionResult> GetCustomers( [FromQuery] string? customerName, [FromQuery] string? phone, [FromQuery] string? email, [FromQuery] int limit = 50, [FromQuery] int offset = 0)
     {
         try
         {
-            _logger.LogInformation(
-                "Start GetCustomers Controller");
+            _logger.LogInformation("Start GetCustomers Controller");
 
             if (limit <= 0 || offset < 0)
             {
@@ -41,13 +35,7 @@ public class CustomerController : ControllerBase
                 });
             }
 
-            var result = await _customerService.GetCustomersAsync(
-                customerName,
-                phone,
-                email,
-                limit,
-                offset
-            );
+            var result = await _customerService.GetCustomersAsync(customerName, phone, email, limit, offset);
 
             return Ok(new
             {
@@ -57,9 +45,7 @@ public class CustomerController : ControllerBase
             });
         } catch (Exception ex)
         {
-            _logger.LogError(
-                ex,
-                "Error GetCustomers Controller");
+            _logger.LogError(ex, "Error GetCustomers Controller");
 
             return StatusCode(500, new
             {
@@ -68,8 +54,7 @@ public class CustomerController : ControllerBase
             });
         } finally
         {
-            _logger.LogInformation(
-                "Finish GetCustomers Controller");
+            _logger.LogInformation("Finish GetCustomers Controller");
         }
     }
 }
