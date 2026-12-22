@@ -1,25 +1,31 @@
 {
   "format": 1,
   "restore": {
-    "D:\\Self Defelopment\\Project Api\\LaundryAPI\\LaundryAPI.csproj": {}
+    "D:\\Self Improvment\\Project API\\LaundryAPI\\LaundryAPI.csproj": {}
   },
   "projects": {
-    "D:\\Self Defelopment\\Project Api\\LaundryAPI\\LaundryAPI.csproj": {
+    "D:\\Self Improvment\\Project API\\LaundryAPI\\LaundryAPI.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\Self Defelopment\\Project Api\\LaundryAPI\\LaundryAPI.csproj",
+        "projectUniqueName": "D:\\Self Improvment\\Project API\\LaundryAPI\\LaundryAPI.csproj",
         "projectName": "LaundryAPI",
-        "projectPath": "D:\\Self Defelopment\\Project Api\\LaundryAPI\\LaundryAPI.csproj",
-        "packagesPath": "C:\\Users\\emptyplayer\\.nuget\\packages\\",
-        "outputPath": "D:\\Self Defelopment\\Project Api\\LaundryAPI\\obj\\",
+        "projectPath": "D:\\Self Improvment\\Project API\\LaundryAPI\\LaundryAPI.csproj",
+        "packagesPath": "D:\\Users\\ag.nugroho\\.nuget\\packages\\",
+        "outputPath": "D:\\Self Improvment\\Project API\\LaundryAPI\\obj\\",
         "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
         "configFilePaths": [
-          "C:\\Users\\emptyplayer\\AppData\\Roaming\\NuGet\\NuGet.Config"
+          "D:\\Users\\ag.nugroho\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
           "net11.0"
         ],
         "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -49,6 +55,10 @@
             "BCrypt.Net-Next": {
               "target": "Package",
               "version": "[4.2.0, )"
+            },
+            "Microsoft.AspNetCore.Authentication.JwtBearer": {
+              "target": "Package",
+              "version": "[11.*, )"
             },
             "Microsoft.AspNetCore.OpenApi": {
               "target": "Package",
@@ -88,7 +98,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.100/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.101/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.AspNetCore": "(,11.0.32767]",
             "Microsoft.AspNetCore.Antiforgery": "(,11.0.32767]",

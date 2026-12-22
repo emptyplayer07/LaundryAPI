@@ -8,6 +8,7 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
+using Npgsql;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -33,10 +34,17 @@ builder.Services.AddSwaggerGen(c =>
 });
 
 // PostgreSQL Database (Neon)
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+
+var npgsqlBuilder = new NpgsqlConnectionStringBuilder(connectionString)
+{
+    SearchPath = "poslaundry,public"
+};
+
+Console.WriteLine($"PostgreSQL Search Path configured: {npgsqlBuilder.SearchPath}");
+
 builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseNpgsql(
-        builder.Configuration.GetConnectionString("DefaultConnection")
-    )
+    options.UseNpgsql(npgsqlBuilder.ConnectionString)
 );
 
 // JWT
@@ -67,15 +75,29 @@ builder.Services.AddScoped<IAppUserService, AppUserService>();
 builder.Services.AddScoped<ICustomerService, CustomerService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IJwtTokenGenerator, JwtTokenGenerator>();
+builder.Services.AddScoped<IMembershipService, MembershipService>();
+
+// CORS Configuration
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("LaundryFrontend", policy =>
+    {
+        policy
+            .WithOrigins("http://localhost:5173")
+            .AllowAnyHeader()
+            .AllowAnyMethod();
+    });
+});
 
 var app = builder.Build();
 
-// Middleware
+// Swagger
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI();
 }
+
 if (!app.Environment.IsDevelopment())
 {
     app.UseHttpsRedirection();
@@ -84,6 +106,14 @@ app.UseAuthentication();
 app.UseAuthorization(); 
 //app.UseHttpsRedirection();
 
+
+app.UseRouting();
+
+app.UseCors("LaundryFrontend");
+
+app.UseAuthorization();
+
+// Map Controllers
 app.MapControllers();
 
 app.Run();

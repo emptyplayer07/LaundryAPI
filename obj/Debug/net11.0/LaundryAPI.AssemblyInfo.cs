@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("LaundryAPI")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ff8e15db02e841b58525af836b7e5d2fd93fef57")]
 [assembly: System.Reflection.AssemblyProductAttribute("LaundryAPI")]
 [assembly: System.Reflection.AssemblyTitleAttribute("LaundryAPI")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
