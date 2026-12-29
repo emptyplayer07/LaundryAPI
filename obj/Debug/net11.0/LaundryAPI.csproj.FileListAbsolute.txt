@@ -138,3 +138,13 @@ D:\Self Defelopment\Project Api\LaundryAPI\obj\Debug\net11.0\ref\LaundryAPI.dll
 D:\Self Defelopment\Project Api\LaundryAPI\bin\Debug\net11.0\Swashbuckle.AspNetCore.Swagger.dll
 D:\Self Defelopment\Project Api\LaundryAPI\bin\Debug\net11.0\Swashbuckle.AspNetCore.SwaggerGen.dll
 D:\Self Defelopment\Project Api\LaundryAPI\bin\Debug\net11.0\Swashbuckle.AspNetCore.SwaggerUI.dll
+D:\Self Defelopment\Project Api\LaundryAPI\obj\Debug\net11.0\LaundryAPI.sourcelink.json
+D:\Self Defelopment\Project Api\LaundryAPI\bin\Debug\net11.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
+D:\Self Defelopment\Project Api\LaundryAPI\bin\Debug\net11.0\Microsoft.Bcl.Cryptography.dll
+D:\Self Defelopment\Project Api\LaundryAPI\bin\Debug\net11.0\Microsoft.IdentityModel.Abstractions.dll
+D:\Self Defelopment\Project Api\LaundryAPI\bin\Debug\net11.0\Microsoft.IdentityModel.JsonWebTokens.dll
+D:\Self Defelopment\Project Api\LaundryAPI\bin\Debug\net11.0\Microsoft.IdentityModel.Logging.dll
+D:\Self Defelopment\Project Api\LaundryAPI\bin\Debug\net11.0\Microsoft.IdentityModel.Protocols.dll
+D:\Self Defelopment\Project Api\LaundryAPI\bin\Debug\net11.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+D:\Self Defelopment\Project Api\LaundryAPI\bin\Debug\net11.0\Microsoft.IdentityModel.Tokens.dll
+D:\Self Defelopment\Project Api\LaundryAPI\bin\Debug\net11.0\System.IdentityModel.Tokens.Jwt.dll
